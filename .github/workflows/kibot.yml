@@ -8,7 +8,7 @@ jobs:
   kibot_build:
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/inti-cmnb/kicad9_auto:latest
+      image: ghcr.io/inti-cmnb/kicad10_auto:latest
 
     steps:
       - name: Récupération du dépôt
