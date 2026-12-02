@@ -736,7 +736,7 @@
       "version": 1
     },
     "net_format_name": "",
-    "page_layout_descr_file": "C:\\Users\\paulm\\OneDrive\\Bureau\\KiCad\\Cartouche_BerryRocket.kicad_wks",
+    "page_layout_descr_file": "kicad-embed://Cartouche_BerryRocket.kicad_wks",
     "plot_directory": "Document/",
     "reuse_designators": true,
     "spice_current_sheet_as_root": false,
