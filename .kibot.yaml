@@ -2,21 +2,18 @@ kibot:
   version: 1
 
 preflight:
-  # Exécute l'ERC et le DRC (génère les rapports dans build_kibot/)
   erc: true
   drc: true
   check_zone_fills: true
 
 outputs:
-  # 1. Export PDF complet du schéma (inclut automatiquement GPIOSheet et MotorSheet)
   - name: 'export_schema_pdf'
-    comment: 'Schéma électrique complet au format PDF'
+    comment: 'Schéma électrique complet (inclut GPIOSheet et MotorSheet)'
     type: pdf_sch_print
     dir: build_kibot
     options:
       output: 'BR-Motor_schematic.pdf'
 
-  # 2. Export de la nomenclature (BOM) en CSV
   - name: 'export_bom_csv'
     comment: 'Nomenclature composants'
     type: bom
@@ -25,27 +22,9 @@ outputs:
       format: CSV
       output: 'BR-Motor_bom.csv'
 
-  # 3. Génération automatique de l'InteractiveHtmlBom
   - name: 'export_ibom'
-    comment: 'BOM interactive HTML pour le brasage'
+    comment: 'BOM interactive HTML'
     type: ibom
     dir: build_kibot
     options:
       output: 'BR-Motor_ibom.html'
-
-  # 4. Aperçu PDF du routage PCB (couches cuivre + sérigraphie)
-  - name: 'export_pcb_pdf'
-    comment: 'Rendu PDF des couches du PCB'
-    type: pcb_print
-    dir: build_kibot
-    options:
-      output: 'BR-Motor_pcb.pdf'
-      pages:
-        - layers:
-            - F.Cu
-            - F.SilkS
-            - Edge.Cuts
-        - layers:
-            - B.Cu
-            - B.SilkS
-            - Edge.Cuts
