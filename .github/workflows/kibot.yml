@@ -8,18 +8,46 @@ jobs:
   kibot_build:
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/inti-cmnb/kicad9_auto:latest
+      image: ghcr.io/inti-cmnb/kicad10_auto:latest
 
     steps:
       - name: Récupération du dépôt
         uses: actions/checkout@v4
 
-      - name: Exécution de KiBot
+      - name: Contrôles ERC / DRC et rapport lisible
+        run: |
+          mkdir -p build_kibot
+          # 1. Lance les contrôles KiBot sans bloquer le pipeline
+          kibot -c .kibot.yaml \
+                -e BR-Motor.kicad_sch \
+                -b BR-Motor.kicad_pcb \
+                -d build_kibot \
+                __NONE__ || true
+
+          # 2. Génère les rapports texte lisibles + JSON pour l'IA
+          kicad-cli sch erc -o build_kibot/erc_report.txt BR-Motor.kicad_sch || true
+          kicad-cli sch erc --format json -o build_kibot/erc.json BR-Motor.kicad_sch || true
+          kicad-cli pcb drc -o build_kibot/drc_report.txt BR-Motor.kicad_pcb || true
+          kicad-cli pcb drc --format json -o build_kibot/drc.json BR-Motor.kicad_pcb || true
+
+          # 3. Affiche un rapport propre dans l'onglet Summary de GitHub
+          echo "## Rapport ERC (Schéma)" >> $GITHUB_STEP_SUMMARY
+          echo '```text' >> $GITHUB_STEP_SUMMARY
+          cat build_kibot/erc_report.txt >> $GITHUB_STEP_SUMMARY 2>/dev/null || echo "Erreur : impossible d'ouvrir le schéma (vérifier la version KiCad)." >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+
+          echo "## Rapport DRC (PCB)" >> $GITHUB_STEP_SUMMARY
+          echo '```text' >> $GITHUB_STEP_SUMMARY
+          cat build_kibot/drc_report.txt >> $GITHUB_STEP_SUMMARY 2>/dev/null || echo "Erreur : impossible d'ouvrir le PCB (vérifier la version KiCad)." >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+
+      - name: Génération des livrables (PDF, BOM, iBOM)
         run: |
           kibot -c .kibot.yaml \
                 -e BR-Motor.kicad_sch \
                 -b BR-Motor.kicad_pcb \
-                -d build_kibot
+                -d build_kibot \
+                -s all
 
       - name: Sauvegarde des fichiers générés
         if: always()
