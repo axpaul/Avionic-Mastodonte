@@ -1,4 +1,4 @@
-name: KiBot Hardware CI & BOM Stock
+name: KiLaunch Hardware CI
 
 on:
   push:
@@ -7,126 +7,32 @@ on:
   pull_request:
     branches: [ main ]
   schedule:
-    # Weekly Monday 08:00 UTC check to monitor JLCPCB/LCSC component stock
+    # Vérification hebdomadaire du stock JLCPCB / LCSC (lundi 8h UTC)
     - cron: '0 8 * * 1'
   workflow_dispatch:
     inputs:
       strict_drc:
-        description: 'Fail CI on PCB DRC errors / unconnected nets (enable once routing is complete)'
+        description: 'Bloquer si le DRC PCB remonte des erreurs'
         type: boolean
         default: false
       fail_on_oos:
-        description: 'Fail CI if any BOM component has 0 stock on JLCPCB/LCSC'
+        description: 'Bloquer si un composant BOM est à 0 en stock sur LCSC'
         type: boolean
         default: false
 
-env:
-  PROJECT_NAME: BR-Motor
-  # Switch STRICT_DRC to 'true' once PCB placement and routing are finished
-  STRICT_DRC: 'false'
-  LOW_STOCK_THRESHOLD: '500'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
 
 jobs:
-  kibot-ci:
-    name: KiCad 10 ERC / DRC & Manufacturing Exports
-    runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/inti-cmnb/kicad10_auto_full:latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Run KiBot (ERC + Schematic PDF + BOM + iBoM + JLCPCB Pack + 3D)
-        run: |
-          kibot -c .kibot/kibot.yaml \
-            -e "${PROJECT_NAME}.kicad_sch" \
-            -b "${PROJECT_NAME}.kicad_pcb" \
-            -d build
-
-      - name: Run PCB DRC Report & Publish Summary
-        run: |
-          mkdir -p build/Reports
-          kicad-cli pcb drc --format json -o build/Reports/drc.json "${PROJECT_NAME}.kicad_pcb" || true
-          python3 - << 'EOF'
-          import json, os
-          from collections import Counter
-
-          with open('build/Reports/drc.json', encoding='utf-8') as f:
-              drc = json.load(f)
-
-          errors = [v for v in drc.get('violations', []) if v.get('severity') == 'error']
-          warnings = [v for v in drc.get('violations', []) if v.get('severity') == 'warning']
-          unconn = drc.get('unconnected_items', [])
-
-          err_types = Counter(v.get('type') for v in errors)
-          lines = [
-              '## 🔍 KiCad 10 DRC Summary',
-              '',
-              f'- **DRC Errors**: `{len(errors)}`',
-              f'- **DRC Warnings**: `{len(warnings)}`',
-              f'- **Unconnected items (ratsnest)**: `{len(unconn)}`',
-          ]
-          if err_types:
-              lines.append('')
-              lines.append('| Error Type | Count |')
-              lines.append('| :--- | :---: |')
-              for t, c in err_types.most_common():
-                  lines.append(f'| `{t}` | {c} |')
-
-          summary = '\n'.join(lines) + '\n'
-          print(summary)
-          gh_sum = os.environ.get('GITHUB_STEP_SUMMARY')
-          if gh_sum:
-              with open(gh_sum, 'a', encoding='utf-8') as f:
-                  f.write(summary)
-
-          strict = (
-              os.environ.get('STRICT_DRC', 'false').lower() == 'true'
-              or os.environ.get('INPUT_STRICT_DRC', 'false').lower() == 'true'
-          )
-          if strict and (errors or unconn):
-              print('::error::Strict DRC mode enabled and DRC errors or unconnected nets remain.')
-              raise SystemExit(1)
-          elif errors or unconn:
-              print(f'::warning::PCB routing in progress ({len(errors)} DRC errors, {len(unconn)} unconnected items).')
-          EOF
-        env:
-          INPUT_STRICT_DRC: ${{ inputs.strict_drc }}
-
-      - name: Upload Hardware Build Artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ env.PROJECT_NAME }}-build
-          path: build/
-          retention-days: 30
-
-  bom-stock:
-    name: JLCPCB / LCSC Live BOM Stock Check
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Check Live Stock on JLCPCB / LCSC
-        run: |
-          mkdir -p build/Reports
-          EXTRA_FLAGS=""
-          if [ "${{ inputs.fail_on_oos }}" = "true" ]; then
-            EXTRA_FLAGS="--fail-on-oos"
-          fi
-          python scripts/check_lcsc_stock.py \
-            --low-threshold "${LOW_STOCK_THRESHOLD}" \
-            --summary-file build/Reports/lcsc_stock_report.md \
-            ${EXTRA_FLAGS}
-
-      - name: Upload BOM Stock Report
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ env.PROJECT_NAME }}-lcsc-stock
-          path: build/Reports/lcsc_stock_report.md
-          retention-days: 30
+  kilaunch:
+    uses: axpaul/KiLaunch/.github/workflows/kicad10-ci.yml@v1
+    with:
+      project_name: BR-Motor
+      layers: auto
+      strict_drc: ${{ inputs.strict_drc || false }}
+      fail_on_oos: ${{ inputs.fail_on_oos || false }}
+      publish_pages: true
+      publish_release: true
+      kilaunch_ref: v1

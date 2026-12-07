@@ -6,7 +6,13 @@
 
 > *© 2025/2026 - Paul Miailhe.*  
 > *This material is licensed under the CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S). [→ CERN-OHL-S](https://ohwr.org/licences/)*
-> > [![License: CERN-OHL-S](https://img.shields.io/badge/License-CERN--OHL--S-blue.svg?style=flat-square)](https://ohwr.org/licences/)
+>
+> [![License: CERN-OHL-S](https://img.shields.io/badge/License-CERN--OHL--S-blue.svg?style=flat-square)](https://ohwr.org/licences/)
+> [![KiLaunch Hardware CI](https://github.com/axpaul/Avionic-Mastodonte/actions/workflows/kibot.yml/badge.svg)](https://github.com/axpaul/Avionic-Mastodonte/actions/workflows/kibot.yml)
+> [![Portail Fabrication & iBoM](https://img.shields.io/badge/GitHub%20Pages-iBoM%20%7C%20Sch%C3%A9ma%20%7C%20Gerbers-2f81f7?style=flat-square)](https://axpaul.github.io/Avionic-Mastodonte/)
+
+> **📦 Livrables publics (générés automatiquement par [KiLaunch](https://github.com/axpaul/KiLaunch))** :  
+> [🌐 Portail complet (iBoM interactive, rendus 3D, stock JLCPCB/LCSC, Gerbers)](https://axpaul.github.io/Avionic-Mastodonte/) · [📄 Schéma PDF](https://axpaul.github.io/Avionic-Mastodonte/Schematic/BR-Motor-schematic.pdf) · [🧩 iBoM interactive](https://axpaul.github.io/Avionic-Mastodonte/BOM/BR-Motor-ibom.html) · [📚 Datasheets locales](Document/Datasheet/README.md)
 
 ---
 
