@@ -29,4 +29,16 @@ fp-info-cache
 # Exported BOM files
 *.xml
 *.csv
+
+# Editor & System
 .history/
+.vscode/
+Thumbs.db
+Desktop.ini
+
+# KiBot / CI local build outputs
+build/
+
+
+
+build_kibot/
