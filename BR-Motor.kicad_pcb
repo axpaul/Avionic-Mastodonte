@@ -11445,9 +11445,9 @@
 			(uuid "3cd349bb-7998-4a00-8ce5-b9e3a539c3d8")
 		)
 		(embedded_fonts no)
-		(model "${KICAD_3RD_PARTY}/RP-Pico Libraries/Step/PinSocket_1x20_P2.54mm_Vertical.step"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x20_P2.54mm_Vertical.step"
 			(offset
-				(xyz -8.9 24.1 0)
+				(xyz -8.89 24.13 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -11456,9 +11456,9 @@
 				(xyz 0 0 0)
 			)
 		)
-		(model "${KICAD_3RD_PARTY}/RP-Pico Libraries/Step/PinSocket_1x20_P2.54mm_Vertical.step"
+		(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x20_P2.54mm_Vertical.step"
 			(offset
-				(xyz 8.9 24.1 0)
+				(xyz 8.89 24.13 0)
 			)
 			(scale
 				(xyz 1 1 1)
