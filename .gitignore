@@ -42,3 +42,7 @@ build/
 
 
 build_kibot/
+
+# Draw.io backups
+*.bkp
+.$*
