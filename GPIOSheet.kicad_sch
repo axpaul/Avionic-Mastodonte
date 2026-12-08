@@ -3948,7 +3948,6 @@
 		)
 		(effects
 			(font
-				(face "Arial")
 				(size 1.6 1.6)
 			)
 			(justify left top)
@@ -3969,7 +3968,6 @@
 		)
 		(effects
 			(font
-				(face "Arial")
 				(size 1.6 1.6)
 			)
 			(justify left top)
@@ -3990,7 +3988,6 @@
 		)
 		(effects
 			(font
-				(face "Arial")
 				(size 1.6 1.6)
 			)
 			(justify left top)
@@ -4011,7 +4008,6 @@
 		)
 		(effects
 			(font
-				(face "Arial")
 				(size 1.6 1.6)
 			)
 			(justify left top)
@@ -4032,7 +4028,6 @@
 		)
 		(effects
 			(font
-				(face "Arial")
 				(size 1.6 1.6)
 			)
 			(justify left top)
