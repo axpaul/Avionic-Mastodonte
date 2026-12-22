@@ -1,5 +1,7 @@
 # Mastodonte – Séquenceur
 
+🌐 **Langue / Language :** [🇫🇷 Français](README.md) | [🇬🇧 English](README.en.md)
+
 **Mastodonte** est un ordinateur de bord, ou plus précisément un **séquenceur**, destiné à orchestrer de manière autonome les événements critiques d’un vol de fusée expérimentale. Il est conçu pour répondre aux exigences du **cahier des charges du C'Space**, et s’intègre à tout projet nécessitant un séquencement fiable, robuste et temps réel.
 
 ---
